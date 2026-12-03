@@ -163,3 +163,143 @@ result = table.retrieve("languages")
 
 print("\nTEST 13: STRING STACK")
 print(result)
+
+# TEST 14: SEARCHING FOR VARIABLES
+
+print("\nTEST 14: SEARCHING FOR VARIABLES")
+
+result = table.search("age")
+print("Search result for age:", result)
+
+result = table.search("studentName")
+print("Search result for studentName:", result)
+
+result = table.search("marks")
+print("Search result for marks:", result)
+
+# TEST 15: UPDATING VARIABLES
+
+print("\nTEST 15: UPDATING VARIABLES")
+
+table.update("age", 25)
+
+print("Updated age:", table.retrieve("age"))
+
+
+# TEST 16: UPDATING DIFFERENT DATA TYPES
+
+print("\nTEST 16: UPDATING DIFFERENT DATA TYPES")
+
+table.update("salary", 50000.75)
+table.update("studentName", "John Kamau")
+table.update("marks", [75, 88, 92, 80])
+
+print("Updated salary:", table.retrieve("salary"))
+print("Updated studentName:", table.retrieve("studentName"))
+print("Updated marks:", table.retrieve("marks"))
+
+
+# =================================
+# TEST 17: INVALID DATA TYPE UPDATE
+# =================================
+
+print("\nTEST 17: INVALID DATA TYPE UPDATE")
+
+try:
+    table.update("age", "Twenty")
+except Exception as e:
+    print("Error successfully detected:", e)
+
+print("Age after attempted update:", table.retrieve("age"))
+
+
+# =================================
+# TEST 18: INVALID ARRAY ELEMENT
+# =================================
+
+print("\nTEST 18: INVALID ARRAY ELEMENT")
+
+try:
+    table.update("marks", [75, 88, "ninety", 80])
+except Exception as e:
+    print("Error successfully detected:", e)
+
+print("Marks after attempted update:", table.retrieve("marks"))
+
+
+# =================================
+# TEST 19: INVALID STACK ELEMENT
+# =================================
+
+print("\nTEST 19: INVALID STACK ELEMENT")
+
+try:
+    table.push("numbers", "forty")
+except Exception as e:
+    print("Error successfully detected:", e)
+
+print("Stack after attempted push:", table.retrieve("numbers"))
+
+
+# =================================
+# TEST 20: DUPLICATE VARIABLE
+# =================================
+
+print("\nTEST 20: DUPLICATE VARIABLE")
+
+try:
+    table.add("age", "Integer", 30)
+except Exception as e:
+    print("Error successfully detected:", e)
+
+print("Original age:", table.retrieve("age"))
+
+
+# =================================
+# TEST 21: UNDECLARED VARIABLE
+# =================================
+
+print("\nTEST 21: UNDECLARED VARIABLE")
+
+try:
+    table.retrieve("studentAge")
+except Exception as e:
+    print("Error successfully detected:", e)
+
+
+# =================================
+# TEST 22: POP FROM EMPTY STACK
+# =================================
+
+print("\nTEST 22: POP FROM EMPTY STACK")
+
+table.add("emptyStack22", "Stack", [], element_type="Integer")
+
+try:
+    table.pop("emptyStack22")
+except Exception as e:
+    print("Error successfully detected:", e)
+
+print("Empty stack:", table.retrieve("emptyStack22"))
+
+
+# =================================
+# TEST 23: SCOPE MANAGEMENT
+# =================================
+
+print("\nTEST 23: SCOPE MANAGEMENT")
+
+table.enter_scope("function")
+
+table.add("localAge", "Integer", 21)
+
+print("Local variable:", table.retrieve("localAge"))
+
+table.exit_scope()
+
+try:
+    table.retrieve("localAge")
+except Exception as e:
+    print("Error successfully detected:", e)
+
+print("Global variable still exists:", table.retrieve("age"))
