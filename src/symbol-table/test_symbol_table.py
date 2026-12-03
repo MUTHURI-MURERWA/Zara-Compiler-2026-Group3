@@ -62,3 +62,27 @@ result = table.retrieve("numbers")
 print("\nFIFTH TEST: INTEGER STACK")
 print(result)
 
+#STACK PUSH
+table.push("numbers", 40)
+
+print("\nTest6: After PUSH")
+print(table.retrieve("numbers"))
+
+
+#TEST 7: STACK PEEK
+top = table.peek("numbers")
+
+print("\nTEST 7:STACK PEEK")
+print("Top element:", top)
+
+print("Stack after peek:", table.retrieve("numbers"))
+
+
+#TEST 8: STACK POP
+
+removed = table.pop("numbers")
+
+print("\nTeST 8: STACK POP")
+print("Removed element:", removed)
+
+print("Stack after pop:", table.retrieve("numbers"))
