@@ -1,7 +1,7 @@
 import sys
 sys.path.insert(0, "src/symbol-table")
 
-from symbol_table import SymbolTable
+from symbol_table import SymbolTable, EmptyStackError
 
 #create a  symbol table object
 table = SymbolTable()
@@ -86,3 +86,24 @@ print("\nTeST 8: STACK POP")
 print("Removed element:", removed)
 
 print("Stack after pop:", table.retrieve("numbers"))
+
+# TEST 9: EMPTY STACK HANDLING
+
+table.add(
+    "emptyNumbers",
+    "Stack",
+    [],
+    element_type="Integer"
+)
+
+print("\nTEST 9: EMPTY STACK")
+
+try:
+    table.pop("emptyNumbers")
+except EmptyStackError as e:
+    print("POP ERROR:", e)
+
+try:
+    table.peek("emptyNumbers")
+except EmptyStackError as e:
+    print("PEEK ERROR:", e)
