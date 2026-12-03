@@ -107,3 +107,59 @@ try:
     table.peek("emptyNumbers")
 except EmptyStackError as e:
     print("PEEK ERROR:", e)
+
+# TEST 10: FLOAT ARRAY
+
+table.add(
+    "prices",
+    "Array",
+    [10.5, 25.75, 30.0, 45.25],
+    element_type="Float"
+)
+
+result = table.retrieve("prices")
+
+print("\nTEST 10: FLOAT ARRAY")
+print(result)
+
+#TEST 11: STRING ARRAY
+
+table.add(
+    "names",
+    "Array",
+    ["John", "Mary", "Peter", "Jane"],
+    element_type="String"
+)
+
+result = table.retrieve("names")
+
+print("\nTEST 11: STRING ARRAY")
+print(result)
+
+# TEST 12: FLOAT STACK
+
+table.add(
+    "temperatures",
+    "Stack",
+    [25.5, 30.75, 28.0],
+    element_type="Float"
+)
+
+result = table.retrieve("temperatures")
+
+print("\nTEST 12: FLOAT STACK")
+print(result)
+
+# TEST 13: STRING STACK
+
+table.add(
+    "languages",
+    "Stack",
+    ["Python", "Java", "C++"],
+    element_type="String"
+)
+
+result = table.retrieve("languages")
+
+print("\nTEST 13: STRING STACK")
+print(result)
