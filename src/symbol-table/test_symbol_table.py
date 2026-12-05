@@ -1,7 +1,7 @@
 import sys
 sys.path.insert(0, "src/symbol-table")
 
-from symbol_table import SymbolTable, EmptyStackError
+from symbol_table import SymbolTable, EmptyStackError, UndeclaredVariableError
 
 #create a  symbol table object
 table = SymbolTable()
@@ -303,3 +303,56 @@ except Exception as e:
     print("Error successfully detected:", e)
 
 print("Global variable still exists:", table.retrieve("age"))
+
+
+# TEST 24: NESTED SCOPE MANAGEMENT
+print("\nTEST 24: NESTED SCOPE MANAGEMENT")
+
+table.enter_scope("outer")
+table.add("outerVariable", "Integer", 100)
+
+table.enter_scope("inner")
+table.add("innerVariable", "Integer", 200)
+
+print("Inner variable:", table.retrieve("innerVariable"))
+print("Outer variable from inner scope:", table.retrieve("outerVariable"))
+
+table.exit_scope()
+
+print("Outer variable after exiting inner scope:", table.retrieve("outerVariable"))
+
+table.exit_scope()
+
+try:
+    table.retrieve("outerVariable")
+except UndeclaredVariableError as e:
+    print("SCOPE ERROR:", e)
+
+
+# TEST 25: VARIABLE SHADOWING
+print("\nTEST 25: VARIABLE SHADOWING")
+
+table.add("score", "Integer", 50)
+
+print("Global score:", table.retrieve("score"))
+
+table.enter_scope("shadowScope")
+table.add("score", "Integer", 90)
+
+print("Local score:", table.retrieve("score"))
+
+table.exit_scope()
+
+print("Global score after exiting local scope:", table.retrieve("score"))
+
+
+
+# TEST 26: CANNOT EXIT GLOBAL SCOPE
+print("\nTEST 26: GLOBAL SCOPE PROTECTION")
+
+try:
+    table.exit_scope()
+except Exception as e:
+    print("GLOBAL SCOPE ERROR:", e)
+
+print("Current scope:", table.current_scope())
