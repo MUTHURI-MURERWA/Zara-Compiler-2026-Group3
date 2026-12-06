@@ -1,14 +1,13 @@
-# Zara-Compiler-2026-Group19
+# Zara Compiler – Group 3
 
-Zara Programming Language Compiler implementation for CCS 3207 Compiler Construction – 2026.</br>
+Zara Programming Language Compiler implementation for CCS 3207 Compiler Construction – 2026.
 
-1. **MEMBER**: 
-       DENIS MUTHURI                   C026-01-0770/2024
-2. **MEMBER**: 
-       COLLINS MUGENDI                 C026-01-2574/2024
-3. **MEMBER**:
-       HOPECALVIN MUTHARIMI            C026-01-0769/2024
-4. **MEMBER**: 
-       DARLY CHACHA
-5. **MEMBER**:
-        JOAKIM KIUGI
+## Group Members
+
+| No. | Name | Registration Number |
+|---|---|---|
+| 1 | Denis Muthuri | C026-01-0770/2024 |
+| 2 | Collins Mugendi | C026-01-2574/2024 |
+| 3 | Hopecalvin Mutharimi | C026-01-0769/2024 |
+| 4 | Darly Chacha | C026-01-0780/2024 |
+| 5 | Joakim Kiugi | C026-01-0800/2024 |
