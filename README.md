@@ -1,4 +1,4 @@
-# Zara Compiler – Group 3
+# Zara Compiler – Group 19
 
 Zara Programming Language Compiler implementation for CCS 3207 Compiler Construction – 2026.
 
