@@ -46,7 +46,7 @@ The Lexer is designed to:
 
 |---|---|
 
-| Keywords | `if`, `else`, `while`, `for`, `break`, `continue`, `return`, `function`, `print`, `input` |
+| Keywords | `if`, `else`, `do`, `while`, `for`, `break`, `continue`, `return`, `function`, `print`, `input` |
 
 | Data types | `Integer`, `Float`, `String`, `Array`, `Stack` |
 

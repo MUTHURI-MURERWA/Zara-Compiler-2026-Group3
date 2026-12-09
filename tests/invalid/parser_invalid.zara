@@ -1,0 +1,10 @@
+// Zara invalid syntax demonstration
+
+Integer x = 10;
+Integer y = 20;
+
+if (x > 5) {
+    print(x);
+}
+
+Integer result = ;
