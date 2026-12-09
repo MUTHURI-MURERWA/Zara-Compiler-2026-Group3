@@ -56,11 +56,10 @@ def test_data_types():
 # ==========================================
 # TEST 2: RESERVED KEYWORDS
 # ==========================================
-
 def test_keywords():
 
     source = (
-        "if else while for break continue "
+        "if else do while for break continue "
         "return function print input true false null"
     )
 
@@ -68,7 +67,7 @@ def test_keywords():
     tokens = lexer.tokenize()
 
     expected = [
-        "IF", "ELSE", "WHILE", "FOR",
+        "IF", "ELSE", "DO", "WHILE", "FOR",
         "BREAK", "CONTINUE", "RETURN",
         "FUNCTION", "PRINT", "INPUT",
         "BOOLEAN_LITERAL", "BOOLEAN_LITERAL",
@@ -80,7 +79,6 @@ def test_keywords():
     assert actual == expected, actual
 
     lexer.display_tokens()
-
 
 # ==========================================
 # TEST 3: IDENTIFIERS
