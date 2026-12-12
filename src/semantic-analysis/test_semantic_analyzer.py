@@ -204,5 +204,56 @@ class TestSemanticAnalyzer(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(self.symbol_table.search("age").value, 20)
 
+    def test_valid_if_condition(self):
+        ast = {
+            "type": "Program",
+            "statements": [
+                {
+                    "type": "IfStatement",
+                    "condition": {
+                        "type": "Literal",
+                        "data_type": "BOOLEAN_LITERAL",
+                        "value": "true"
+                    },
+                    "then_branch": {
+                        "type": "Block",
+                        "statements": []
+                    },
+                    "else_branch": None
+                }
+            ]
+        }
+
+        errors = self.analyzer.analyze(ast)
+
+        self.assertEqual(errors, [])
+
+    def test_invalid_if_condition(self):
+        ast = {
+            "type": "Program",
+            "statements": [
+                {
+                    "type": "IfStatement",
+                    "condition": {
+                        "type": "Literal",
+                        "data_type": "INTEGER_LITERAL",
+                        "value": "10"
+                    },
+                    "then_branch": {
+                        "type": "Block",
+                        "statements": []
+                    },
+                    "else_branch": None
+                }
+            ]
+        }
+
+        errors = self.analyzer.analyze(ast)
+
+        self.assertTrue(
+            any("If condition must evaluate to Boolean" in error
+                for error in errors)
+        )
+
 if __name__ == "__main__":
     unittest.main()

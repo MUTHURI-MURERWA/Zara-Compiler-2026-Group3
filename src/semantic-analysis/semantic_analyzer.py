@@ -99,6 +99,10 @@ class SemanticAnalyzer:
             for argument in statement.get("arguments", []):
                 self.analyze_expression(argument)
 
+        elif statement_type == "IfStatement":
+            self.analyze_if_statement(statement)
+
+
         else:
             self.error(
                 f"Semantic analysis not yet implemented for: {statement_type}"
@@ -374,3 +378,32 @@ class SemanticAnalyzer:
 
         self.error(f"Unsupported unary operator: {operator}")
         return None
+
+    def analyze_if_statement(self, statement):
+        """Validate and analyse an if-else statement."""
+
+        condition = self.analyze_expression(
+            statement.get("condition")
+        )
+
+        if condition is None:
+            return
+
+        if condition.data_type != "Boolean":
+            self.error(
+                "If condition must evaluate to Boolean, "
+                f"got {condition.data_type}."
+            )
+            return
+
+        # Analyse the true branch.
+        then_branch = statement.get("then_branch")
+
+        if then_branch is not None:
+            self.analyze_statement(then_branch)
+
+        # Analyse the optional false branch.
+        else_branch = statement.get("else_branch")
+
+        if else_branch is not None:
+            self.analyze_statement(else_branch)
