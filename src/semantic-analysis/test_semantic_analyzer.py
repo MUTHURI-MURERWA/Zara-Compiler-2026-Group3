@@ -254,6 +254,123 @@ class TestSemanticAnalyzer(unittest.TestCase):
             any("If condition must evaluate to Boolean" in error
                 for error in errors)
         )
+        
+    def make_for_loop(self, condition):
+        return {
+            "type": "ForStatement",
+            "initializer": {
+                "type": "VariableDeclaration",
+                "data_type": "Integer",
+                "name": "i",
+                "initializer": {
+                    "type": "Literal",
+                    "data_type": "INTEGER_LITERAL",
+                    "value": "0"
+                }
+            },
+            "condition": condition,
+            "update": {
+                "type": "UpdateStatement",
+                "operator": "++",
+                "target": {
+                    "type": "Identifier",
+                    "name": "i"
+                }
+            },
+            "body": {
+                "type": "Block",
+                "statements": []
+            }
+        }
+
+    def test_valid_for_loop(self):
+        condition = {
+            "type": "BinaryExpression",
+            "operator": "<",
+            "left": {
+                "type": "Identifier",
+                "name": "i"
+            },
+            "right": {
+                "type": "Literal",
+                "data_type": "INTEGER_LITERAL",
+                "value": "5"
+            }
+        }
+
+        ast = {
+            "type": "Program",
+            "statements": [self.make_for_loop(condition)]
+        }
+
+        errors = self.analyzer.analyze(ast)
+
+        self.assertEqual(errors, [])
+
+    def test_invalid_for_loop_condition(self):
+        condition = {
+            "type": "Literal",
+            "data_type": "INTEGER_LITERAL",
+            "value": "10"
+        }
+
+        ast = {
+            "type": "Program",
+            "statements": [self.make_for_loop(condition)]
+        }
+
+        errors = self.analyzer.analyze(ast)
+
+        self.assertTrue(
+            any("For loop condition must evaluate to Boolean" in error
+                for error in errors)
+        )
+
+    def test_undeclared_variable_in_for_condition(self):
+        condition = {
+            "type": "Identifier",
+            "name": "unknown"
+        }
+
+        ast = {
+            "type": "Program",
+            "statements": [self.make_for_loop(condition)]
+        }
+
+        errors = self.analyzer.analyze(ast)
+
+        self.assertTrue(
+            any("unknown" in error for error in errors)
+        )
+
+    def test_for_loop_variable_scope(self):
+        condition = {
+            "type": "Literal",
+            "data_type": "BOOLEAN_LITERAL",
+            "value": "true"
+        }
+
+        ast = {
+            "type": "Program",
+            "statements": [
+                self.make_for_loop(condition),
+                {
+                    "type": "PrintStatement",
+                    "arguments": [
+                        {
+                            "type": "Identifier",
+                            "name": "i"
+                        }
+                    ]
+                }
+            ]
+        }
+
+        errors = self.analyzer.analyze(ast)
+
+        self.assertTrue(
+            any("i" in error for error in errors)
+        )
 
 if __name__ == "__main__":
     unittest.main()

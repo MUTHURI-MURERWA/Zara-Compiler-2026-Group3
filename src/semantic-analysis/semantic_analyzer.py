@@ -102,6 +102,8 @@ class SemanticAnalyzer:
         elif statement_type == "IfStatement":
             self.analyze_if_statement(statement)
 
+        elif statement_type == "ForStatement":
+            self.analyze_for_statement(statement)
 
         else:
             self.error(
@@ -193,6 +195,33 @@ class SemanticAnalyzer:
                 new_value = float(new_value)
 
             self.symbol_table.update(name, new_value)
+
+        except Exception as error:
+            self.error(str(error))
+
+    def analyze_update(self, statement):
+        """Validate increment operations such as i++."""
+        target = statement.get("target")
+        operator = statement.get("operator")
+
+        if not isinstance(target, dict) or target.get("type") != "Identifier":
+            self.error("Invalid update target.")
+            return
+
+        if operator != "++":
+            self.error(f"Unsupported update operator: {operator}")
+            return
+
+        name = target.get("name")
+
+        try:
+            symbol = self.symbol_table.search(name)
+
+            if symbol.data_type not in {"Integer", "Float"}:
+                self.error(
+                    f"Cannot apply {operator} to "
+                    f"{symbol.data_type} variable '{name}'."
+                )
 
         except Exception as error:
             self.error(str(error))
@@ -378,6 +407,47 @@ class SemanticAnalyzer:
 
         self.error(f"Unsupported unary operator: {operator}")
         return None
+    
+    def analyze_for_statement(self, statement):
+        """Validate and analyse a for loop."""
+
+        self.symbol_table.enter_scope("for_loop")
+
+        try:
+            # Analyse the initializer.
+            initializer = statement.get("initializer")
+
+            if initializer is not None:
+                self.analyze_statement(initializer)
+
+            # Check that the loop condition is Boolean.
+            condition = self.analyze_expression(
+                statement.get("condition")
+            )
+
+            if condition is not None and condition.data_type != "Boolean":
+                self.error(
+                    "For loop condition must evaluate to Boolean, "
+                    f"got {condition.data_type}."
+                )
+
+            # Analyse the update expression.
+            update = statement.get("update")
+
+            if update is not None:
+                if update.get("type") == "UpdateStatement":
+                    self.analyze_update(update)
+                else:
+                    self.analyze_statement(update)
+
+            # Analyse the loop body.
+            body = statement.get("body")
+
+            if body is not None:
+                self.analyze_statement(body)
+
+        finally:
+            self.symbol_table.exit_scope()
 
     def analyze_if_statement(self, statement):
         """Validate and analyse an if-else statement."""
