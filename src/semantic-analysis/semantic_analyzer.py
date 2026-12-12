@@ -80,9 +80,17 @@ class SemanticAnalyzer:
         elif statement_type == "Assignment":
             self.analyze_assignment(statement)
 
+       
         elif statement_type == "Block":
-            for item in statement.get("statements", []):
-                self.analyze_statement(item)
+            # Create a new scope for the block.
+            self.symbol_table.enter_scope("block")
+
+            try:
+                for item in statement.get("statements", []):
+                    self.analyze_statement(item)
+            finally:
+                # Always exit the block scope.
+                self.symbol_table.exit_scope()
 
         elif statement_type == "ExpressionStatement":
             self.analyze_expression(statement.get("expression"))

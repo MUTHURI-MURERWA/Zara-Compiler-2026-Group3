@@ -138,5 +138,71 @@ class TestSemanticAnalyzer(unittest.TestCase):
         self.assertEqual(self.symbol_table.search("total").value, 15)
 
 
+    def test_block_variable_not_accessible_outside(self):
+        ast = {
+            "type": "Program",
+            "statements": [
+                {
+                    "type": "Block",
+                    "statements": [
+                        {
+                            "type": "VariableDeclaration",
+                            "data_type": "Integer",
+                            "name": "score",
+                            "initializer": None
+                        }
+                    ]
+                },
+                {
+                    "type": "PrintStatement",
+                    "arguments": [
+                        {
+                            "type": "Identifier",
+                            "name": "score"
+                        }
+                    ]
+                }
+            ]
+        }
+
+        errors = self.analyzer.analyze(ast)
+
+        self.assertTrue(any("score" in error for error in errors))
+
+    def test_outer_variable_accessible_inside_block(self):
+        ast = {
+            "type": "Program",
+            "statements": [
+                {
+                    "type": "VariableDeclaration",
+                    "data_type": "Integer",
+                    "name": "age",
+                    "initializer": None
+                },
+                {
+                    "type": "Block",
+                    "statements": [
+                        {
+                            "type": "Assignment",
+                            "target": {
+                                "type": "Identifier",
+                                "name": "age"
+                            },
+                            "value": {
+                                "type": "Literal",
+                                "data_type": "INTEGER_LITERAL",
+                                "value": "20"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+
+        errors = self.analyzer.analyze(ast)
+
+        self.assertEqual(errors, [])
+        self.assertEqual(self.symbol_table.search("age").value, 20)
+
 if __name__ == "__main__":
     unittest.main()
