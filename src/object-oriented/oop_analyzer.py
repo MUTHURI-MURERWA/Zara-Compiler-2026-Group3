@@ -478,7 +478,17 @@ class OOPAnalyzer:
             self._analyze_expression(statement.get("condition"))
 
         elif stype == "FunctionDeclaration":
+            # Register function parameters so they are visible inside the body.
+            saved_vars = dict(self.variable_types)
+
+            for param in statement.get("parameters", []) or []:
+                pname = self._attr(param, "name")
+                ptype = self._attr(param, "data_type")
+                if pname and ptype:
+                    self.variable_types[pname] = ptype
+
             self._analyze_statement(statement.get("body"))
+            self.variable_types = saved_vars
 
         elif stype == "ReturnStatement":
             self._analyze_expression(statement.get("value"))
