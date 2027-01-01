@@ -28,7 +28,6 @@ class MachineCodeGenerationError(Exception):
 
 class MachineCodeGenerator:
 
-    # TAC binary arithmetic -> x86 mnemonic
     ARITHMETIC = {
         "ADD": "add",
         "SUB": "sub",
@@ -37,7 +36,6 @@ class MachineCodeGenerator:
         "MOD": "idiv",
     }
 
-    # TAC relational -> (cmp is shared, then setcc)
     RELATIONAL = {
         "GT": "setg",
         "LT": "setl",
@@ -47,7 +45,6 @@ class MachineCodeGenerator:
         "NEQ": "setne",
     }
 
-    # TAC logical -> x86 mnemonic
     LOGICAL = {
         "AND": "and",
         "OR": "or",
@@ -70,13 +67,9 @@ class MachineCodeGenerator:
         self.labels = set()
         self.functions = set()
 
-        # Pre-scan to collect variable names, labels, and function names
         self._prescan(tac_instructions)
-
-        # Emit a data section for variables
         self._emit_data_section()
 
-        # Emit the text section with instructions
         self.lines.append(".text")
         self.lines.append(".global main")
         self.lines.append("")
@@ -136,7 +129,6 @@ class MachineCodeGenerator:
                 self._add_operand_variable(instr.get("result"))
 
     def _add_operand_variable(self, value):
-        """Record a name as a variable if it looks like an identifier."""
         if not isinstance(value, str):
             return
 
@@ -239,7 +231,6 @@ class MachineCodeGenerator:
             "STACK_CREATE", "STACK_PUSH", "STACK_POP", "STACK_PEEK",
             "MEMBER_LOAD", "MEMBER_STORE",
         ):
-            # Collections and member access are deferred to future work.
             self._emit_placeholder(instr)
 
         else:
@@ -254,7 +245,6 @@ class MachineCodeGenerator:
     def _emit_assign(self, instr):
         source = self._operand(instr.get("arg1"))
         target = self._operand(instr.get("result"))
-
         self.lines.append(f"    mov {target}, {source}")
 
     # --------------------------------------------------
@@ -405,16 +395,10 @@ class MachineCodeGenerator:
         self.lines.append("    ret")
 
     # --------------------------------------------------
-    # OBJECT-ORIENTED (ready for future translator support)
+    # OBJECT-ORIENTED
     # --------------------------------------------------
 
     def _emit_new(self, instr):
-        """
-        Allocate an object and run its constructor.
-
-        TAC form (planned):
-            {"op": "NEW", "arg1": "ClassName", "arg2": size, "result": "t1"}
-        """
         class_name = instr.get("arg1")
         size = instr.get("arg2") or 0
         result = self._operand(instr.get("result"))
@@ -427,13 +411,6 @@ class MachineCodeGenerator:
         self.lines.append(f"    mov {result}, rax")
 
     def _emit_call_method(self, instr):
-        """
-        Dispatch a method call through the object's dispatch vector.
-
-        TAC form (planned):
-            {"op": "CALL_METHOD", "arg1": "obj", "arg2": "method",
-             "result": "t1"}
-        """
         obj = self._operand(instr.get("arg1"))
         method = instr.get("arg2")
         result = self._operand(instr.get("result"))
@@ -459,7 +436,6 @@ class MachineCodeGenerator:
     # --------------------------------------------------
 
     def _operand(self, value):
-        """Return an operand string suitable for assembly."""
         if value is None:
             return "0"
 
@@ -482,10 +458,6 @@ class MachineCodeGenerator:
             if value == "null":
                 return "0"
 
-            if value.startswith('"') and value.endswith('"'):
-                # String literals become symbol references to a data label.
-                return value
-
             return value
 
         return str(value)
@@ -496,10 +468,6 @@ class MachineCodeGenerator:
             return True
         except (ValueError, TypeError):
             return False
-
-    # --------------------------------------------------
-    # CONVENIENCE
-    # --------------------------------------------------
 
     def format(self, tac_instructions):
         return self.generate(tac_instructions)
