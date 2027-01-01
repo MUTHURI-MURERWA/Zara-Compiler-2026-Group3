@@ -1,4 +1,3 @@
-
 """
 ZARA PROGRAMMING LANGUAGE
 SEMANTIC ANALYSER
@@ -192,6 +191,11 @@ class SemanticAnalyzer:
                 return
 
             value = expression.value
+
+            # If the initializer has no known compile-time value
+            # (e.g. a function call), fall back to the type default.
+            if value is None:
+                value = defaults[data_type]
 
             if data_type == "Float" and expression.data_type == "Integer":
                 value = float(value)
