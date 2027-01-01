@@ -1,8 +1,8 @@
-\# Contributing to Zara Programming Language Compiler
+# Contributing to Zara Programming Language Compiler
 
 
 
-\## 1. Introduction
+## 1. Introduction
 
 
 
@@ -13,8 +13,7 @@ This document provides guidelines for all team members contributing to the Zara 
 All members are expected to collaborate, communicate, test their work, and maintain proper documentation throughout the project.
 
 
-
-\## 2. Project Repository
+## 2. Project Repository
 
 
 
@@ -26,8 +25,7 @@ The `main` branch contains the stable, integrated version of the project.
 
 
 
-\## 3. Branch Management
-
+## 3. Branch Management
 
 
 Each member should work on their assigned feature branch.
@@ -54,7 +52,7 @@ Members should not commit directly to `main`.
 
 
 
-\## 4. Development Workflow
+## 4. Development Workflow
 
 
 
@@ -76,7 +74,7 @@ Members should not commit directly to `main`.
 
 
 
-\## 5. Commit Message Guidelines
+## 5. Commit Message Guidelines
 
 
 
@@ -102,7 +100,7 @@ Examples:
 
 
 
-\## 6. Coding Guidelines
+## 6. Coding Guidelines
 
 
 
@@ -120,7 +118,7 @@ Examples:
 
 
 
-\## 7. Testing
+## 7. Testing
 
 
 
@@ -138,7 +136,7 @@ Both successful and unsuccessful test cases should be documented.
 
 
 
-\## 8. Documentation
+## 8. Documentation
 
 
 
@@ -150,7 +148,7 @@ Weekly progress reports and technical documentation should be maintained in the 
 
 
 
-\## 9. Team Participation
+## 9. Team Participation
 
 
 
@@ -162,7 +160,7 @@ Each member's contributions should be traceable through GitHub commits and Pull 
 
 
 
-\## 10. Integration
+## 10. Integration
 
 
 
