@@ -36,7 +36,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 # Phase module directories (hyphenated names require explicit paths)
-ERROR_HANDLING_DIR = os.path.join(PROJECT_ROOT, "src", "error-handling")
+ERROR_HANDLING_DIR = os.path.join(PROJECT_ROOT, "src", "error_handling")
 SYMBOL_TABLE_DIR = os.path.join(PROJECT_ROOT, "src", "symbol-table")
 SEMANTIC_DIR = os.path.join(PROJECT_ROOT, "src", "semantic-analysis")
 OOP_DIR = os.path.join(PROJECT_ROOT, "src", "object-oriented")
